@@ -53,4 +53,4 @@ El dominio debe coincidir exactamente con el dominio registrado para el sitio. E
 ## Estado
 
 El código de la aplicación y el esquema se preparan en este repositorio. La conexión de recursos, secretos y publicación requiere acceso a la cuenta Cloudflare del propietario y debe hacerse allí. No se ha desplegado ni se ha cambiado la página pública original.
-\n\n## Estado de conexión\n\nCloudflare Pages, D1 y Workers KV están creados y enlazados. El despliegue inicial depende de que el commit de esta rama genere una compilación de preview. La autenticación queda deshabilitada hasta añadir `ADMIN_PASSWORD` y `SESSION_SECRET` como secretos en los entornos Production y Preview.\n
+\n\n## Estado de conexión\n\nCloudflare Pages, D1 y Workers KV están creados y enlazados. El despliegue de preview se genera desde la rama feature/mk-ads-network; la publicación de producción se realiza desde main. La autenticación queda deshabilitada hasta añadir `ADMIN_PASSWORD` y `SESSION_SECRET` como secretos en los entornos Production y Preview.\n
