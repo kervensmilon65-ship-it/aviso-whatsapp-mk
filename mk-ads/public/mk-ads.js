@@ -20,7 +20,7 @@
       link.className = "mkads-card";
       link.href = ad.click;
       link.target = "_blank";
-      link.rel = "sponsored noopener noreferrer";
+      link.rel = "sponsored noopener noreferrer";\n      link.referrerPolicy = "strict-origin-when-cross-origin";
       link.setAttribute("aria-label", "Publicidad: " + ad.title);
       const label = document.createElement("div");
       label.className = "mkads-label";
