@@ -17,11 +17,11 @@ Crea un proyecto Pages conectado a este repositorio y establece:
 - Build command: vacío
 - Build output directory: `public`
 
-Crea una base D1 y ejecuta `schema.sql`. Crea un bucket Workers KV llamado `mk-ads-media`.
+La base D1 y el namespace de Workers KV se crean desde la cuenta Cloudflare y se enlazan al proyecto.
 
 Bindings del proyecto Pages:
 - D1 binding: `DB` → tu base de datos.
-- Workers KV binding: `MEDIA` → `mk-ads-media`.
+- Workers KV binding: `MEDIA` → namespace `MK ADS Media`.
 
 Variables/secretos de entorno (Production y Preview):
 - `ADMIN_EMAIL`: correo del administrador.
