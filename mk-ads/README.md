@@ -6,7 +6,7 @@ Red publicitaria de MK Design Studio. Este proyecto se añade en `/mk-ads` para 
 
 - Cloudflare Pages + Pages Functions: interfaz y API.
 - D1: anunciantes, campañas, sitios, espacios y eventos.
-- R2: imágenes de los anuncios.
+- Workers KV: imágenes de los anuncios.
 - Sesión administrativa: cookie HttpOnly firmada en el servidor.
 
 ## Configuración en Cloudflare Pages
@@ -17,11 +17,11 @@ Crea un proyecto Pages conectado a este repositorio y establece:
 - Build command: vacío
 - Build output directory: `public`
 
-Crea una base D1 y ejecuta `schema.sql`. Crea un bucket R2 llamado `mk-ads-media`.
+Crea una base D1 y ejecuta `schema.sql`. Crea un bucket Workers KV llamado `mk-ads-media`.
 
 Bindings del proyecto Pages:
 - D1 binding: `DB` → tu base de datos.
-- R2 binding: `MEDIA` → `mk-ads-media`.
+- Workers KV binding: `MEDIA` → `mk-ads-media`.
 
 Variables/secretos de entorno (Production y Preview):
 - `ADMIN_EMAIL`: correo del administrador.
