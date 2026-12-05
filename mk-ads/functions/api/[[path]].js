@@ -163,9 +163,11 @@ async function route(request, env) {
       const key = "ads/" + id;
       await env.MEDIA.put(key, image.stream(), { httpMetadata: { contentType: image.type } });
       try {
-        await env.DB.prepare("INSERT INTO ads (id, advertiser, title, description, click_url, image_key, status, starts_at, ends_at, created_at) VALUES (?, ?, ?, ?, ?, ?, 'active', ?, ?, ?)")
-          .bind(id, advertiser, title, description, clickUrl, key, startsAt, endsAt, new Date().toISOString()).run();
-        await env.DB.prepare("INSERT INTO ad_targets (ad_id, placement_id) VALUES (?, ?)").bind(id, placementId).run();
+        await env.DB.batch([
+          env.DB.prepare("INSERT INTO ads (id, advertiser, title, description, click_url, image_key, status, starts_at, ends_at, created_at) VALUES (?, ?, ?, ?, ?, ?, 'active', ?, ?, ?)")
+            .bind(id, advertiser, title, description, clickUrl, key, startsAt, endsAt, new Date().toISOString()),
+          env.DB.prepare("INSERT INTO ad_targets (ad_id, placement_id) VALUES (?, ?)").bind(id, placementId)
+        ]);
       } catch (error) { await env.MEDIA.delete(key); throw error; }
       return json({ ok: true, id }, 201);
     }
