@@ -161,7 +161,7 @@ async function route(request, env) {
       if (!placement) return json({ error: "Espacio publicitario no válido." }, 400);
       const id = crypto.randomUUID();
       const key = "ads/" + id;
-      await env.MEDIA.put(key, image.stream(), { httpMetadata: { contentType: image.type } });
+      await env.MEDIA.put(key, await image.arrayBuffer(), { metadata: { contentType: image.type } });
       try {
         await env.DB.batch([
           env.DB.prepare("INSERT INTO ads (id, advertiser, title, description, click_url, image_key, status, starts_at, ends_at, created_at) VALUES (?, ?, ?, ?, ?, ?, 'active', ?, ?, ?)")
