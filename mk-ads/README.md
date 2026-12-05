@@ -11,20 +11,20 @@ Red publicitaria de MK Design Studio. Este proyecto se añade en `/mk-ads` para 
 
 ## Configuración en Cloudflare Pages
 
-Crea un proyecto Pages conectado a este repositorio y establece:
+El proyecto Pages `mk-ads-system` ya está creado y conectado al repositorio. Está configurado con raíz `mk-ads`, salida `public`, D1 `DB` y KV `MEDIA`.
 
 - Root directory: `mk-ads`
 - Build command: vacío
 - Build output directory: `public`
 
-La base D1 y el namespace de Workers KV se crean desde la cuenta Cloudflare y se enlazan al proyecto.
+La base D1 y el namespace Workers KV ya están creados y enlazados en producción y preview.
 
 Bindings del proyecto Pages:
 - D1 binding: `DB` → tu base de datos.
 - Workers KV binding: `MEDIA` → namespace `MK ADS Media`.
 
-Variables/secretos de entorno (Production y Preview):
-- `ADMIN_EMAIL`: correo del administrador.
+Falta configurar estos secretos de entorno en Production y Preview desde Settings → Variables and Secrets:
+- `ADMIN_EMAIL`: correo del administrador (`kervensmilon65@gmail.com`).
 - `ADMIN_PASSWORD`: contraseña larga y única, guardada como Secret.
 - `SESSION_SECRET`: secreto aleatorio de al menos 32 bytes, guardado como Secret.
 
@@ -53,3 +53,4 @@ El dominio debe coincidir exactamente con el dominio registrado para el sitio. E
 ## Estado
 
 El código de la aplicación y el esquema se preparan en este repositorio. La conexión de recursos, secretos y publicación requiere acceso a la cuenta Cloudflare del propietario y debe hacerse allí. No se ha desplegado ni se ha cambiado la página pública original.
+\n\n## Estado de conexión\n\nCloudflare Pages, D1 y Workers KV están creados y enlazados. El despliegue inicial depende de que el commit de esta rama genere una compilación de preview. La autenticación queda deshabilitada hasta añadir `ADMIN_PASSWORD` y `SESSION_SECRET` como secretos en los entornos Production y Preview.\n
