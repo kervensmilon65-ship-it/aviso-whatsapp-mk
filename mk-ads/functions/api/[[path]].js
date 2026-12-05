@@ -54,7 +54,8 @@ async function route(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/^\/api\/?/, "");
   const method = request.method;
-  const origin = request.headers.get("origin") || "";\n  const navigationOrigin = origin || request.headers.get("referer") || "";
+  const origin = request.headers.get("origin") || "";
+  const navigationOrigin = origin || request.headers.get("referer") || "";
 
   if (method === "OPTIONS") return new Response(null, { status: 204, headers: { ...corsHeaders(origin), "access-control-max-age": "600" } });
 
