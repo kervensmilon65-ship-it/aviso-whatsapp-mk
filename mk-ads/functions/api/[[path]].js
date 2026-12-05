@@ -97,14 +97,14 @@ async function route(request, env) {
     const id = path.slice(6);
     const row = await env.DB.prepare("SELECT image_key FROM ads WHERE id = ? AND status = 'active'").bind(id).first();
     if (!row) return new Response("Not found", { status: 404 });
-    const object = await env.MEDIA.get(row.image_key);
-    if (!object) return new Response("Not found", { status: 404 });
-    return new Response(object.body, { headers: { "content-type": object.httpMetadata?.contentType || "application/octet-stream", "cache-control": "public, max-age=300", "x-content-type-options": "nosniff" } });
+    const object = await env.MEDIA.getWithMetadata(row.image_key, { type: "arrayBuffer" });
+    if (!object?.value) return new Response("Not found", { status: 404 });
+    return new Response(object.value, { headers: { "content-type": object.metadata?.contentType || "application/octet-stream", "cache-control": "public, max-age=300", "x-content-type-options": "nosniff" } });
   }
 
   if (path.startsWith("click/") && method === "GET") {
     const id = path.slice(6);
-    const site = await siteForOrigin(env, url.searchParams.get("site"), origin);
+    const site = await siteForOrigin(env, url.searchParams.get("site"), navigationOrigin);
     if (!site) return new Response("Sitio no autorizado", { status: 403 });
     const placementId = url.searchParams.get("placement");
     const row = await env.DB.prepare(`
